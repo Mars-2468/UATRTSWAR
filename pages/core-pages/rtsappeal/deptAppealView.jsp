@@ -56,8 +56,10 @@
 				<div class="ap-field"><label>Appeal Date</label><div><fmt:formatDate value="${appeal.createdDate}" pattern="dd/MM/yyyy HH:mm"/></div></div>
 				<div class="ap-field"><label>Reason for Appeal</label><div><c:out value="${appeal.appealReason}"/></div></div>
 				<div class="ap-field"><label>Status before appeal</label><div><c:out value="${beforeLabel}"/></div></div>
+				<%-- Birth / Death: the delivery time the citizen chose (Same Day / Till Third Day) instead of the SLA master days --%>
+				<% { String dvSlaText = null; Object dvAppeal = request.getAttribute("appeal"); if (dvAppeal instanceof com.mars.rti.model.RtsAppeal) { try { com.mars.rti.model.RtsAppeal dvA = (com.mars.rti.model.RtsAppeal) dvAppeal; com.mars.rti.service.impl.RtsCitizenSlaChoice.Choice dvC = ((com.mars.rti.service.impl.RtsCitizenSlaChoice) org.springframework.web.context.support.WebApplicationContextUtils.getRequiredWebApplicationContext(application).getBean("rtsCitizenSlaChoice")).of(dvA.getRtiServiceId(), dvA.getRtiApplicationId().longValue()); if (dvC != null) { dvSlaText = dvC.getLabel(); } } catch (RuntimeException dvE) { dvSlaText = null; } } pageContext.setAttribute("dvSlaText", dvSlaText); } %>
 				<div class="ap-field"><label>Expected service Delivery date</label>
-					<div><fmt:formatDate value="${appeal.expectedDeliveryDate}" pattern="dd/MM/yyyy"/> (<c:out value="${sla.slaDays}"/> days)</div></div>
+					<div><fmt:formatDate value="${appeal.expectedDeliveryDate}" pattern="dd/MM/yyyy"/> (<c:out value="${empty dvSlaText ? sla.slaDays : dvSlaText}"/><c:if test="${dvSlaText ne 'Same Day'}"> days</c:if>)</div></div>
 				<c:if test="${not empty appeal.rejectionReasonAtAppeal}">
 					<div class="ap-field" style="grid-column: 1 / -1"><label>Rejection reason given to citizen</label>
 						<div class="ap-err-text"><c:out value="${appeal.rejectionReasonAtAppeal}"/></div></div>

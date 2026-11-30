@@ -32,7 +32,7 @@
 				<div class="ap-field"><label>Mobile Number</label><div><c:out value="${app.mobileNumber}"/></div></div>
 				<div class="ap-field"><label>Application Date</label><div><c:out value="${app.createdDate}"/></div></div>
 				<div class="ap-field"><label>Current Status</label><div><c:out value="${row.statusLabel}"/></div></div>
-				<div class="ap-field"><label>Maximum days for issuing certificate</label><div><c:out value="${row.maxDays}"/></div></div>
+				<div class="ap-field"><label>Maximum days for issuing certificate</label><div><c:out value="${row.maxDaysText}"/></div></div>
 				<div class="ap-field"><label>Expected service Delivery date</label><div><c:out value="${row.expectedDeliveryDate}"/></div></div>
 				<c:if test="${row.rejected}">
 					<div class="ap-field" style="grid-column: 1 / -1"><label>Rejection reason</label>

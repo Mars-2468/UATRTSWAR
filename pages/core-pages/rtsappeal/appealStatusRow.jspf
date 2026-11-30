@@ -23,7 +23,7 @@
 	<c:set var="asRow" value="${rtsAppealStatusRow}"/>
 	<tr>
 		<td><span class="ClsLabel" style="font-size:14px">Maximum days / Expected service Delivery date</span></td>
-		<td><c:out value="${asRow.maxDays}"/> days &middot; <c:out value="${asRow.expectedDeliveryDate}"/>
+		<td><c:out value="${asRow.maxDaysText}"/><c:if test="${empty asRow.maxDaysLabel or asRow.maxDaysLabel ne 'Same Day'}"> days</c:if> &middot; <c:out value="${asRow.expectedDeliveryDate}"/>
 			<c:if test="${asRow.slaOver and asRow.application.workFlowStatus != 1}"><span style="color:#b42318"> (SLA period over)</span></c:if></td>
 	</tr>
 	<tr>

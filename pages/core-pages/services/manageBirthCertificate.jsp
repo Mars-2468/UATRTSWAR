@@ -536,10 +536,13 @@ a {
 						key="Certificate Expected In Days (दिवसात प्रमाणपत्र अपेक्षित आहे)" /></span><span
 				class="ClsRequiredFields"></span></td>
 
-			<td><input type="text" class="form-control"
-				id="certificateExpectedInDays" maxlength="10"
+			<td><input type="hidden"
+				id="certificateExpectedInDays"
 				name="certificateExpectedInDays"
 				value="<c:out value="${birthCertificate.certificateExpectedInDays}"/>" />
+				<%-- the citizen's choice (1 = Same Day, 2 = Till Third Day) shown as text, as on the citizen's screens --%>
+				<input type="text" class="form-control" id="certificateExpectedInDaysText" readonly
+				value="<c:choose><c:when test="${birthCertificate.certificateExpectedInDays == '1'}">Same Day (त्याच दिवशी)</c:when><c:when test="${birthCertificate.certificateExpectedInDays == '2'}">Till Third Day - 3 days (तिसऱ्या दिवसापर्यंत)</c:when><c:otherwise><c:out value="${birthCertificate.certificateExpectedInDays}"/></c:otherwise></c:choose>" />
 			<td><span class="ClsLabel" style="font-size: 14px"><fmt:message
 						key="No Of Certificate Copies (प्रमाणपत्राच्या प्रतींची संख्या)" />:</span></td>
 			<td><input type="text" class="form-control"

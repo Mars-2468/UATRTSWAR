@@ -58,7 +58,7 @@ window.onload = function () {
     let isDisabled = ${requestScope.rtiApplication.workFlowStatus != 0};
     if (isDisabled) {
         document.querySelectorAll('.form-control').forEach(function (input) {
-            input.setAttribute('disabled', 'true');
+            if (!(input.closest && input.closest('#workflowDiv'))) { input.setAttribute('disabled', 'true'); } // the workflow Remarks box stays usable
         });
     }
 };
@@ -1538,10 +1538,10 @@ document.getElementById("dob").setAttribute("max", currentDate);
                 </td>
             </tr>
         </c:if>-->
-        <c:if test="${requestScope.rtiApplication.workFlowStatus != 5
-              and (requestScope.rtiApplication.workFlowStatus != 1
-                   or (isL2User and not postClosureEditUsed))}">
- <tr style="height:60px;">
+        
+<c:if test="${requestScope.rtiApplication.workFlowStatus != 5
+              and not (requestScope.rtiApplication.workFlowStatus == 1 and postClosureEditUsed)}">
+                <tr style="height:60px;">
     <td colspan="7" style="background-color:#e0e0e0; text-align:center;">
       <input type="hidden" id="editReason" name="editReason" value="">
       <input type="hidden" id="editProofFile" name="editProofFile" value="">
@@ -1656,7 +1656,11 @@ document.getElementById("dob").setAttribute("max", currentDate);
 </script>
 
 		
-<c:if test="${requestScope.rtiApplication.workFlowStatus==2 or (requestScope.rtiApplication.workFlowStatus==1 and regenerationPending and isL2User)}">
+
+<%-- L2: the officer can close the application (Close-Application) - certificate generate / upload always available then --%>
+<c:set var="marriageL2CanClose" value="${false}"/>
+<c:if test="${not empty IS_MY_TASK and IS_MY_TASK == true}"><c:forEach var="mcTransition" items="${WORKFLOW_TRANSISTIONS}"><c:if test="${mcTransition eq 'Close-Application'}"><c:set var="marriageL2CanClose" value="${true}"/></c:if></c:forEach></c:if>
+<c:if test="${requestScope.rtiApplication.workFlowStatus==2 or marriageL2CanClose or (requestScope.rtiApplication.workFlowStatus==1 and regenerationPending)}">
 				<tr>
 					<td colspan="6" align="center"><a
 						class="bg-button btn btn-success bd-highlight generateaction"
@@ -1691,7 +1695,7 @@ document.getElementById("dob").setAttribute("max", currentDate);
 					</c:if>
 				</span></td>
 				<td>
-														<c:if test="${(requestScope.rtiApplication.workFlowStatus==2 || requestScope.rtiApplication.workFlowStatus==1 || requestScope.rtiApplication.workFlowStatus==5) and isL2User}">
+														<c:if test="${requestScope.rtiApplication.workFlowStatus==2 || requestScope.rtiApplication.workFlowStatus==1 || requestScope.rtiApplication.workFlowStatus==5 || marriageL2CanClose}">
 				
 				<span class="ClsLabel" style="font-size: 14px">Certificate
 						Upload: </span></td>
@@ -1700,8 +1704,7 @@ document.getElementById("dob").setAttribute("max", currentDate);
 				
 				</c:if>
 			</tr>
-			
-			<c:if test="${requestScope.rtiApplication.workFlowStatus==1 and regenerationPending and isL2User and not empty requestScope.rtiApplication.pdfFilesSavedPath}">
+			<c:if test="${requestScope.rtiApplication.workFlowStatus==1 and regenerationPending and not empty requestScope.rtiApplication.pdfFilesSavedPath}">
 <tr>
   <td colspan="6" align="center" style="background:#fff3cd; padding:8px;">
     <span class="ClsLabel" style="font-size:14px; color:#856404;">
@@ -2032,7 +2035,7 @@ document.getElementById("dob").setAttribute("max", currentDate);
       <th>Field</th><th>Previous</th><th>Updated</th><th>Reason</th><th>Proof</th></tr>
   <c:forEach var="h" items="${editHistory}">
    <tr><td>${h.edit_no}</td><td><c:out value="${h.edited_by_id}"/></td>
-       <td><fmt:formatDate value="${h.edited_on}" pattern="dd-MM-yyyy HH:mm:ss"/></td>
+       <td><fmt:formatDate value="${h.edited_on}" pattern="dd/MM/yyyy HH:mm:ss"/></td>
        <td><c:out value="${h.field_name}"/></td><td><c:out value="${h.old_value}"/></td><td><c:out value="${h.new_value}"/></td>
        <td><c:out value="${h.edit_reason}"/></td>
        <td><c:if test="${not empty h.proof_file}"><a href="#" onclick="docDownload('${fn:replace(h.proof_file,'\\\\','/')}');return false;">View</a></c:if></td></tr>
@@ -2046,7 +2049,7 @@ document.getElementById("dob").setAttribute("max", currentDate);
   <tr class="ClsTRHeaderList"><th>Version</th><th>After edit #</th><th>Uploaded by</th><th>Uploaded on</th><th>Current</th><th>File</th></tr>
   <c:forEach var="v" items="${certVersions}">
    <tr><td>${v.version_no}</td><td>${v.edit_no}</td><td><c:out value="${v.uploaded_by}"/></td>
-       <td><fmt:formatDate value="${v.uploaded_on}" pattern="dd-MM-yyyy HH:mm"/></td><td>${v.is_current}</td>
+       <td><fmt:formatDate value="${v.uploaded_on}" pattern="dd/MM/yyyy HH:mm"/></td><td>${v.is_current}</td>
        <td><a href="#" onclick="docDownload('${fn:replace(v.file_path,'\\\\','/')}');return false;">View</a></td></tr>
   </c:forEach>
  </table></td></tr>
@@ -2264,6 +2267,9 @@ document.getElementById("dob").setAttribute("max", currentDate);
 
     $(document).ready(function () {
         var workflowStatus = '${requestScope.rtiApplication.workFlowStatus}';
+        if (${marriageL2CanClose}) {
+            $('#idProof').removeAttr('disabled'); // L2 uploads the final certificate before closing
+        }
         if (workflowStatus == 12) {
             $('#idproof').removeAttr('disabled');
         }
@@ -2338,17 +2344,17 @@ document.getElementById("dob").setAttribute("max", currentDate);
 	    });
 	}
 	function reuploadCertificate() {
-	    var input = document.getElementById('idProof');
+	    var input = document.getElementById('idProof');            // file box rendered by fileUpload.jsp
 	    var file = input && input.files ? input.files[0] : null;
 	    if (!file) { alert('Please choose the regenerated certificate PDF first.'); return; }
 	    if (!/\.pdf$/i.test(file.name)) { alert('Please attach a PDF only.'); return; }
 	    if (!confirm('This will replace the current certificate with the selected file. Continue?')) return;
 
 	    var ctx = '<c:out value="${contextRoot}"/>';
-	    var uid = $('#rtiApplicationRefIds').val();
+	    var uid = $('#rtiApplicationRefIds').val();                // same UID readURL() uses
 
 	    var data = new FormData();
-	    data.append('idProof', file);
+	    data.append('idProof', file);                              // file only: that endpoint breaks on non-file fields
 
 	    $.ajax({
 	        url: ctx + '/rtiapplication/uploadCFCLicenseDocs.do?appType=1&UID=' + encodeURIComponent(uid),
@@ -2360,12 +2366,14 @@ document.getElementById("dob").setAttribute("max", currentDate);
 	                alert(x.ok ? 'Certificate re-uploaded successfully.'
 	                           : 'File uploaded, but version history was not recorded: ' + x.msg);
 	                location.reload();
-	            }, 'json').fail(function (xhr) {
-	                alert('File uploaded, but version history failed (HTTP ' + xhr.status + ').');
+	            }, 'json').fail(function () {
+	                alert('File uploaded, but the version history call failed.');
 	                location.reload();
 	            });
 	        },
-	        error: function (xhr) { alert('Upload failed (' + xhr.status + '). Please try again.'); }
+	    }, 'json').fail(function (xhr) {
+	        alert('File uploaded, but version history failed (HTTP ' + xhr.status + '). Please inform the administrator.');
+	        location.reload();
 	    });
 	}
 </script>

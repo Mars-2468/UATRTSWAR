@@ -243,6 +243,8 @@ a {
 						</div>
 					</c:if>
 					<div id="pending"></div>
+			<%-- one row per step (send back / resubmit / appeal remarks no longer take the task's action); see RtsTaskHistory --%>
+			<% if (request.getAttribute("TASK_HISTORY") != null) { java.util.List rtsTaskHistory = com.mars.rti.service.impl.RtsTaskHistory.build(application, request.getAttribute("WORKFLOW_ENTITYID"), request.getAttribute("WORKFLOW_ENTITYNAME")); if (rtsTaskHistory != null) { request.setAttribute("TASK_HISTORY", rtsTaskHistory); } } %>
 			<c:if test="${not empty requestScope.TASK_HISTORY}">
 					<table border="0" width="100%" class="dataGrid"
 						style="table-layout: fixed">
@@ -265,9 +267,9 @@ a {
 										<td><c:out value="${taskHistory.taskId}" /></td>
 										<td><c:out value="${taskHistory.outcome}" /></td>
 										<td><c:out value="${taskHistory.assignee}" /></td>
-										<td><fmt:formatDate pattern="yyyy-MM-dd hh:mm:ss"
+										<td><fmt:formatDate pattern="dd/MM/yyyy HH:mm:ss"
 												value="${taskHistory.createTime}" /></td>
-										<td><fmt:formatDate pattern="yyyy-MM-dd hh:mm:ss"
+										<td><fmt:formatDate pattern="dd/MM/yyyy HH:mm:ss"
 												value="${taskHistory.endTime}" /></td>
 										<td><fmt:formatDate pattern="dd-MM-yyyy" var="createDate"
 												value="${taskHistory.createTime}" /> <fmt:formatDate

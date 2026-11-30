@@ -658,13 +658,13 @@ a {
                         </td>
                           <td colspan="2">
 				
-                             <input type="radio" id="certificateExpectedInDays" name="certificateExpectedInDays" value="certificateExpectedInDays"
+                             <%-- the citizen's choice (1 = Same Day, 2 = Till Third Day): shown, not changed here; still posted on save --%><input type="radio" id="sameDay" name="certificateExpectedInDays" value="1" onclick="return false;"
 				${deathCertificate.certificateExpectedInDays=='1'?'checked':''}>
-				<label for="sameDay">Same Day</label><br>
-				 <input type="radio" id="certificateExpectedInDays" name="certificateExpectedInDays"
-				value="certificateExpectedInDays"
+				<label for="sameDay">Same Day (त्याच दिवशी)</label><br>
+				 <input type="radio" id="tillThirdDay" name="certificateExpectedInDays"
+				value="2" onclick="return false;"
 				${deathCertificate.certificateExpectedInDays=='2'?'checked':''}>
-				<label for="tillThirdDay">Till Third Day</label><br></td>
+				<label for="tillThirdDay">Till Third Day - 3 days (तिसऱ्या दिवसापर्यंत)</label><br></td>
 				
 				
 				
