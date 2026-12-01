@@ -95,7 +95,7 @@
 
 <script type="text/javascript">
 	function pfDocView(link) {
-		window.open('<c:out value="${contextRoot}"/>/ws/rtsappeal/viewDocument.do?rtiApplnNumber='
+		window.open('<c:out value="${contextRoot}"/>/ws/rtsappeal/printDocument.do?rtiApplnNumber='
 				+ encodeURIComponent('<c:out value="${app.rtiApplnNumber}"/>')
 				+ '&doc=' + encodeURIComponent(link.getAttribute('data-doc'))
 				+ '&i=' + encodeURIComponent(link.getAttribute('data-i')), '_blank');
