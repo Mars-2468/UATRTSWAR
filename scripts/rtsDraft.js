@@ -184,6 +184,25 @@
 	}
 
 	function keyOf(el) {
+		// ===== FILE KEY FIX (added): upload boxes sharing one name (e.g. all name="doc" on the marriage form) each get
+		// their own key, otherwise one saved document replaced the others and was put back into every box on Resume
+		if (el.type === 'file' && el.name) {
+			var same = form.querySelectorAll('input[type=file]');
+			var position = -1;
+			var count = 0;
+			for (var f = 0; f < same.length; f++) {
+				if (same[f].name === el.name) {
+					count++;
+				}
+				if (same[f] === el) {
+					position = f;
+				}
+			}
+			if (count > 1) {
+				return el.name + '@' + (el.id && document.querySelectorAll('[id="' + el.id + '"]').length === 1 ? el.id : 'file' + position);
+			}
+		}
+		// ===== END FILE KEY FIX =====
 		if (el.name) {
 			return el.name;
 		}
@@ -378,6 +397,60 @@
 		}
 		bar.style.display = 'flex';
 	}
+
+	// ===== DRAFT POP-UP (added): highlighted pop-up, like the form's document note, when an unfinished draft exists =====
+	var popup;
+
+	function hidePopup() {
+		if (popup && popup.parentNode) {
+			popup.parentNode.removeChild(popup);
+		}
+		popup = null;
+	}
+
+	function showPopup(savedText, buttons) {
+		hidePopup();
+		popup = document.createElement('div');
+		popup.setAttribute('data-rts-draft', 'off');
+		popup.style.cssText = 'position:fixed;left:0;top:0;right:0;bottom:0;z-index:100000;background:rgba(0,0,0,.5);'
+			+ 'display:flex;align-items:flex-start;justify-content:center;padding:60px 12px 12px;box-sizing:border-box';
+		var box = document.createElement('div');
+		box.setAttribute('role', 'dialog');
+		box.setAttribute('aria-modal', 'true');
+		box.style.cssText = 'background:#fff;border-radius:6px;max-width:520px;width:100%;box-shadow:0 5px 15px rgba(0,0,0,.5);'
+			+ 'font:14px Arial,sans-serif;border-top:5px solid #f59e0b';
+		var head = document.createElement('div');
+		head.style.cssText = 'padding:14px 16px;border-bottom:1px solid #e5e7eb;background:#fffbeb;color:#92400e;font-weight:bold;font-size:15px';
+		head.appendChild(document.createTextNode('Incomplete application in Drafts (अपूर्ण अर्ज ड्राफ्टमध्ये उपलब्ध आहे)'));
+		var body = document.createElement('div');
+		body.style.cssText = 'padding:16px;color:#1f2937;line-height:1.5';
+		var p1 = document.createElement('p');
+		p1.style.cssText = 'margin:0 0 8px';
+		p1.appendChild(document.createTextNode('You have an incomplete application ' + savedText
+			+ '. Click Resume to continue where you left off, or Start new to delete it.'));
+		var p2 = document.createElement('p');
+		p2.style.cssText = 'margin:0;color:#037d4c';
+		p2.appendChild(document.createTextNode('आपला अपूर्ण अर्ज ड्राफ्टमध्ये जतन केलेला आहे. अर्ज पुढे सुरू ठेवण्यासाठी Resume वर क्लिक करा,'
+			+ ' किंवा नवीन अर्जासाठी Start new वर क्लिक करा.'));
+		body.appendChild(p1);
+		body.appendChild(p2);
+		var foot = document.createElement('div');
+		foot.style.cssText = 'padding:12px 16px;border-top:1px solid #e5e7eb;text-align:right';
+		for (var i = 0; i < buttons.length; i++) {
+			var b = document.createElement('button');
+			b.type = 'button';
+			b.appendChild(document.createTextNode(buttons[i][0]));
+			b.style.cssText = 'margin-left:6px;padding:7px 16px;border:0;border-radius:4px;color:#fff;cursor:pointer;font-weight:bold;background:' + buttons[i][1];
+			b.onclick = buttons[i][2];
+			foot.appendChild(b);
+		}
+		box.appendChild(head);
+		box.appendChild(body);
+		box.appendChild(foot);
+		popup.appendChild(box);
+		document.body.appendChild(popup);
+	}
+	// ===== END DRAFT POP-UP =====
 
 	function hideBar() {
 		if (bar) {
@@ -767,15 +840,22 @@
 			var files = server && server.files ? server.files : [];
 			if (server && (hasValues(fields) || files.length)) {
 				var draft = { ts: server.savedOn, fields: fields, files: files };
+				var doResume = function () {
+					hidePopup(); // DRAFT POP-UP (added)
+					resume(draft);
+				};
+				var doNew = function () {
+					if (window.confirm('Delete the saved draft and start a new application?')) {
+						hidePopup(); // DRAFT POP-UP (added)
+						startNew();
+					}
+				};
 				showBar('You have an unfinished application saved on ' + formatTime(draft.ts) + (files.length ? ' with ' + files.length + ' document(s)' : '')
 					+ '. Resume it, or start a new one? (Auto-save is paused until you choose.)',
-					[['Resume', '#16a34a', function () {
-						resume(draft);
-					}], ['Start new', '#64748b', function () {
-						if (window.confirm('Delete the saved draft and start a new application?')) {
-							startNew();
-						}
-					}]]);
+					[['Resume', '#16a34a', doResume], ['Start new', '#64748b', doNew]]);
+				// DRAFT POP-UP (added): same choice in a highlighted pop-up; "Later" closes it and leaves the bar on the form
+				showPopup('saved on ' + formatTime(draft.ts) + (files.length ? ' with ' + files.length + ' document(s)' : ''),
+					[['Resume', '#16a34a', doResume], ['Start new', '#64748b', doNew], ['Later', '#2563eb', hidePopup]]);
 			} else {
 				start(null);
 			}
