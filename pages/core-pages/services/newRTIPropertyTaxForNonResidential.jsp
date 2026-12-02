@@ -249,7 +249,7 @@ h3 {
                                 
                             <label for="email"  class="form-label lbleng"> Email Id (ई - मेल आयडी)<span class="text-danger" >*</span> </label>
                           <input type="email" class="form-control"
-							style="background-image: none;" name="emailid" value="<%=email %>" pattern="^[A-Za-z0-9]+([._%+\-][A-Za-z0-9]+)*@[A-Za-z0-9]+([.\-][A-Za-z0-9]+)*\.[A-Za-z]{2,}$" readonly required>
+							style="background-image: none;" name="emailid" value="<%=email %>" pattern="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}" readonly required>
 					  
                             <div class="invalid-feedback">
                                 Please Enter Valid Email Id.

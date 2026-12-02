@@ -346,7 +346,7 @@ $(window).on('load', function(){
 
     <label for="" class="form-label lbleng">Email (ईमेल)<span class="text-danger" style="color: red;">*</span></label>
 
-    <input type="email" class="form-control" style="background-image: none;" id="email" placeholder="" pattern="^[A-Za-z0-9]+([._%+\-][A-Za-z0-9]+)*@[A-Za-z0-9]+([.\-][A-Za-z0-9]+)*\.[A-Za-z]{2,}$" name="email" value="" required>
+    <input type="email" class="form-control" style="background-image: none;" id="email" placeholder="" name="email" value="" required>
 <div class="invalid-feedback">Please Enter Valid Email.</div>
 </div>
 

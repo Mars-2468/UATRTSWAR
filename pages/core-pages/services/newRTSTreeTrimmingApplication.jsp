@@ -179,7 +179,7 @@ h3 {
                     <div class="mb-3 mt-3">
 
                         <label for="email" class="form-label lbleng"> Email Id (ई - मेल आयडी)<span class="text-danger" >*</span> </label>
-                        <input type="email" class="form-control waterRequired "   pattern="^[A-Za-z0-9]+([._%+\-][A-Za-z0-9]+)*@[A-Za-z0-9]+([.\-][A-Za-z0-9]+)*\.[A-Za-z]{2,}$" style="background-image: none;"  id="email" placeholder="" name="email" 
+                        <input type="email" class="form-control waterRequired " style="background-image: none;"  id="email" placeholder="" name="email" 
                             required>
                             <div class="invalid-feedback">
                                 Please Enter Valid Email Id.

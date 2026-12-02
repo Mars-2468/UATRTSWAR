@@ -109,10 +109,6 @@
 					</c:if>
 					<c:forEach items="${rtsAppealRows}" var="row" varStatus="st">
 						<c:set var="app" value="${row.application}"/>
-						<%-- ===== APPEAL GO-LIVE DATE (added): appeal only for applications submitted on/after 02/12/2026 ===== --%>
-						<c:set var="apDmy" value="${fn:split(fn:split(app.createdDate, ' ')[0], '/')}"/>
-						<c:set var="apAfterGoLive" value="${(apDmy[2] * 10000 + apDmy[1] * 100 + apDmy[0]) >= 20261202}"/>
-						<%-- ===== END APPEAL GO-LIVE DATE ===== --%>
 						<c:set var="appStatus" value="${app.workFlowStatus}"/>
 						<tr>
 							<td class="ap-center ap-muted-strong"><c:out value="${st.count}"/></td>
@@ -181,7 +177,6 @@
 											href="<c:out value='${contextRoot}'/>/ws/rtsappeal/downloadOrder.do?id=${ap2.rtsAppealId}">Order</a></c:if>
 									</div>
 								</c:if>
-								<c:if test="${apAfterGoLive}"><%-- APPEAL GO-LIVE DATE (added): no Appeal button before 02/12/2026 --%>
 								<c:choose>
 									<c:when test="${not empty row.appealLevelAllowed}">
 										<c:url var="appealUrl" value="/ws/rtsappeal/appealForm.do">
@@ -194,7 +189,6 @@
 											title="${row.appealConfigured ? 'Enabled after the SLA period if no action is taken, or if the application is rejected' : 'Appeal is not available for this service'}">Appeal</span>
 									</c:when>
 								</c:choose>
-								</c:if><%-- END APPEAL GO-LIVE DATE --%>
 							</td>
 							<td>
 								<c:choose>

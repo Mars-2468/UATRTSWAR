@@ -507,7 +507,7 @@ input::-webkit-outer-spin-button, input::-webkit-inner-spin-button {
 							</label> <input type="email" class="form-control"
 								style="background-image: none;" name="emailid"
 								value=""
-								pattern="^[A-Za-z0-9]+([._%+\-][A-Za-z0-9]+)*@[A-Za-z0-9]+([.\-][A-Za-z0-9]+)*\.[A-Za-z]{2,}$"
+								pattern="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}"
 								 required>
 
 							<div class="invalid-feedback">Please Enter Valid Email Id.

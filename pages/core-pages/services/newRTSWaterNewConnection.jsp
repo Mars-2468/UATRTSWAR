@@ -216,7 +216,7 @@ input::-webkit-inner-spin-button {
 						मेल आयडी)<span class="text-danger">*</span>
 					</label> <input type="email" class="form-control "
 						style="background-image: none;" id="email" placeholder=""
-						name="email" pattern="^[A-Za-z0-9]+([._%+\-][A-Za-z0-9]+)*@[A-Za-z0-9]+([.\-][A-Za-z0-9]+)*\.[A-Za-z]{2,}$" value="" required>
+						name="email" pattern="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}" value="" required>
 					<div class="invalid-feedback">Please Enter Valid EmailId.</div>
 				</div>
 			</div>

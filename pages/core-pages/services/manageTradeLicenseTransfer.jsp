@@ -287,20 +287,22 @@ a {
 			<td><span class="ClsLabel" style="font-size: 14px"><fmt:message
 						key="label.tradeLicenseTransfer.updatedtradetype" /><span class="ClsRequiredFields"></span>:
 			</td>
-			<td><input type="text" class="form-control" style="width: 300px"
-				id="ownerName" maxlength="50" name="ownerName"
-				value="<c:out value="${tradeLicenseTransfer.updatedTradeType}"/>" /></td>
+			<td>
+				<textarea class="form-control" style="width: 300px;"
+					id="ownerAddress" maxlength="200" rows="2" name="ownerAddress">${tradeLicenseTransfer.updatedTradeType}</textarea>
+			</td>
+			
 </tr>
 <tr>
 
 		
 
 			<td><span class="ClsLabel" style="font-size: 14px"><fmt:message
-						key="label.tradeLicenseTransfer.updatedownername" />:</span></td>
-			<td><input type="text" class="form-control" style="width: 300px"
-				id="changedHospitalNameAndAddress" maxlength="30"
-				name="changedHospitalNameAndAddress"
-				value="<c:out value="${tradeLicenseTransfer.updatedOwnerName}"/>" /></td>
+						key="Updated Owner/Partner Name (अद्यतनित केलेले मालक/भागीदाराचे नाव)" />:</span></td>
+			<td>
+				<textarea class="form-control" style="width: 300px;"
+					id="ownerAddress" maxlength="200" rows="2" name="ownerAddress">${tradeLicenseTransfer.updatedOwnerName}</textarea>
+			</td>
 
 			<td><span class="ClsLabel" style="font-size: 14px"><fmt:message
 						key="label.tradeLicenseTransfer.updatedpartnercount" /><span class="ClsRequiredFields"></span>:
@@ -318,6 +320,21 @@ a {
 				id="ownerName" maxlength="50" name="ownerName"
 				value="<c:out value="${tradeLicenseTransfer.feesApplicable}"/>" /></td>
 			
+			<td><span class="ClsLabel" style="font-size: 14px">
+					Current Status:</span></td>
+			<td style="height: 30px"><span class="ClsLabel"
+				style="font-size: 14px;color:forestgreen;"> <c:if
+						test="${requestScope.rtiApplication.workFlowStatus==0}">
+						<b>Citizen Form Submitted. </b>
+					</c:if> <c:if test="${requestScope.rtiApplication.workFlowStatus==3}">
+						<b>Citizen Payment Pending. </b>
+					</c:if> <c:if test="${requestScope.rtiApplication.workFlowStatus==2}">
+						<b>Citizen Payment Completed.</b>
+					</c:if> <c:if test="${requestScope.rtiApplication.workFlowStatus==1}">
+						<b>Completed and File Uploaded for Citizen.</b>
+					</c:if> <c:if test="${requestScope.rtiApplication.workFlowStatus==5}">
+						<b>Rejected</b>
+					</c:if></span></td>
 
 		</tr>
 			
@@ -347,7 +364,7 @@ a {
 						id="genCerBtn" style="color: white"
 						onclick="downloads('${tradeLicenseTransfer.rti_ref_id}', 'tradeCertificateTransferReport.do');"
 						type="button" target="_blank"> <span class="download"
-							style="display: flex; align-items: center;width: 160px;">Generate
+							style="display: flex; align-items: center;width: 130px;">Generate
 								Certificate</span>
 					</a><a class="bg-button btn btn-success bd-highlight action"
 											style="color: white" id="dsc" type="button" target="_blank"
@@ -365,21 +382,7 @@ a {
 		class="container">
 		
 		<tr>
-			<td><span class="ClsLabel" style="font-size: 14px">
-					Current Status:</span></td>
-			<td style="width: 230px; height: 30px"><span class="ClsLabel"
-				style="font-size: 14px"> <c:if
-						test="${requestScope.rtiApplication.workFlowStatus==0}">
-						Citizen Form Submitted. 
-					</c:if> <c:if test="${requestScope.rtiApplication.workFlowStatus==3}">
-						Citizen Payment Pending. 
-					</c:if> <c:if test="${requestScope.rtiApplication.workFlowStatus==2}">
-						Citizen Payment Completed
-					</c:if> <c:if test="${requestScope.rtiApplication.workFlowStatus==1}">
-						Completed and File Uploaded for Citizen
-					</c:if> <c:if test="${requestScope.rtiApplication.workFlowStatus==5}">
-						Rejected
-					</c:if></span></td>
+			
 					
 					     
       <%--  <td colspan="6" align="center">
@@ -392,10 +395,11 @@ a {
 	   </td>  --%>
 	   
 			
-                <c:if test="${requestScope.rtiApplication.workFlowStatus==2}">
-              <td><span class="ClsLabel" style="font-size:14px">Certificate Upload: </span> </td>
+                <c:if test="${requestScope.rtiApplication.workFlowStatus==2 || requestScope.rtiApplication.workFlowStatus==1 || empty requestScope.rtiApplication.pdfFilesSavedPath}">
+              <td colspan="2"><span class="ClsLabel" style="font-size:14px">Certificate Upload: </span> </td>
+                   <%@include file="/pages/common-pages/dms/fileUpload.jsp"%>    
+              
                 </c:if>
-     <%@include file="/pages/common-pages/dms/fileUpload.jsp"%>    
      </tr>
      
    <!--      <tr>
@@ -435,7 +439,7 @@ a {
 		<tr>
 			<td style="width: 600px; height: 30px"><span class="ClsLabel"
 				style="font-size: 14px;"><fmt:message
-						key="label.tradeLicenseTransfer.nocforrelateddept" />:</span></td>
+						key="NOC for the related department issued from the NMC Department Officer (निम् शासकीय अधिकाऱ्यांनी जारी केलेले NOC.)" />:</span></td>
 
 			<td style="text-align: center">
                     <c:set var="doc" value="${fn:split(rtiApplication.pdfUploadFromPortal, ',')}" />
@@ -452,7 +456,7 @@ a {
 		
 		<tr>
 			<td><span class="ClsLabel" style="font-size: 14px"><fmt:message
-						key="label.tradeLicenseTransfer.copyofformerlicnse" />:</span></td>
+						key="Building Authorization Document (इमारत अधिकृतता दस्तऐवज)" />:</span></td>
 <td style="text-align: center"> <a class="bg-button btn btn-primary bd-highlight action"
    type="button"
    target="_blank"
@@ -468,7 +472,7 @@ a {
 		
 		<tr>
 			<td><span class="ClsLabel" style="font-size: 14px"><fmt:message
-						key="label.tradeLicenseTransfer.propertynodue" />:</span></td>
+						key="Copy of the Former License(पूर्वीच्या परवान्याची प्रत)" />:</span></td>
 <td style="text-align: center"> <a class="bg-button btn btn-primary bd-highlight action"
    type="button"
    target="_blank"
@@ -484,7 +488,7 @@ a {
 		
 		<tr>
 			<td><span class="ClsLabel" style="font-size: 14px"><fmt:message
-						key="label.tradeLicenseTransfer.buildingauthdocument" />:</span></td>
+						key="No Dues Certificate for Property Tax (मालमत्ता करासाठी ना हरकत प्रमाणपत्र)" />:</span></td>
 <td style="text-align: center"> <a class="bg-button btn btn-primary bd-highlight action"
    type="button"
    target="_blank"

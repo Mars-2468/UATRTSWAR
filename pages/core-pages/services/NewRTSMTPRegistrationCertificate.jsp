@@ -331,7 +331,7 @@ $(window).on('load', function(){
 								style="width: 200px;"> Email Id <span
 								class="text-danger">*</span>
 							</label> <input type="email" class="form-control "
-								style="background-image: none;" name="email" pattern="^[A-Za-z0-9]+([._%+\-][A-Za-z0-9]+)*@[A-Za-z0-9]+([.\-][A-Za-z0-9]+)*\.[A-Za-z]{2,}$" value="" required>
+								style="background-image: none;" name="email" value="" required>
 							<div class="invalid-feedback">Please Enter Valid Email Id.</div>
 
 						</div>
@@ -499,7 +499,7 @@ $(window).on('load', function(){
 							<label for="full_name" class="form-label me-2 flex-shrink-0"
 								style="width: 290px;"> Email Id<span class="text-danger">*</span>
 							</label> <input type="email" class="form-control "
-								style="background-image: none;" name="place_email_id"   pattern="^[A-Za-z0-9]+([._%+\-][A-Za-z0-9]+)*@[A-Za-z0-9]+([.\-][A-Za-z0-9]+)*\.[A-Za-z]{2,}$" value=""
+								style="background-image: none;" name="place_email_id" value=""
 								required>
 							<div class="invalid-feedback">Please Enter Valid Email Id.</div>
 

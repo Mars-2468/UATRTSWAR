@@ -162,7 +162,7 @@ h3 {
 
 						<label for="email" class="form-label lbleng"> Email Id <span
 							class="text-danger">*</span>
-						</label> <input type="email" class="form-control " pattern="^[A-Za-z0-9]+([._%+\-][A-Za-z0-9]+)*@[A-Za-z0-9]+([.\-][A-Za-z0-9]+)*\.[A-Za-z]{2,}$" name="emailId" value=""
+						</label> <input type="email" class="form-control " name="emailId" value=""
 							required>
 						<div class="invalid-feedback">Please Enter Valid Email Id .
 						</div>
