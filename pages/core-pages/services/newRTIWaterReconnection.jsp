@@ -392,7 +392,7 @@ h3 {
 
                         <label for="email" class="form-label lbleng"> Consumer Email Id (ग्राहकाचे ई - मेल आयडी)<span class="text-danger" >*</span> </label>
                         <input type="email" class="form-control waterRequired " style="background-image: none;"  id="email_id" placeholder="" name="email" value="${waterReconnection.email}"
-                         pattern="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}"    readonly required>
+                         pattern="^[A-Za-z0-9]+([._%+\-][A-Za-z0-9]+)*@[A-Za-z0-9]+([.\-][A-Za-z0-9]+)*\.[A-Za-z]{2,}$"   readonly required>
                             <div class="invalid-feedback">
                                 Please Enter Valid Email Id.
                             </div>

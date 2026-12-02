@@ -149,7 +149,7 @@ href="javascript:editRTIApplication('${rtiApplnList.rtiApplicationRefId}');">
 <td><c:out value="${rtiApplnList.applicantName}" /></td>
 <td>
 <c:if test="${rtiApplnList.workFlowStatus==0}">
-Citizen Form Submitted
+In Progress
 </c:if>
                 <c:if test="${rtiApplnList.workFlowStatus==3}">
 Citizen Payment Pending.
@@ -183,7 +183,7 @@ href="javascript:editRTIApplication('${rtiApplnList.rtiApplicationRefId}');">
 <td><c:out value="${rtiApplnList.applicantName}" /></td>
 <td>
 <c:if test="${rtiApplnList.workFlowStatus==0}">
-Citizen Form Submitted.
+In Progress
 </c:if>
                 <c:if test="${rtiApplnList.workFlowStatus==3}">
 Citizen Payment Pending.

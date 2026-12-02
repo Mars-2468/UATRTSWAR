@@ -283,7 +283,7 @@ h3 {
     <!-- Email Id -->
     <div style="width: 33%;">
         <label class="form-label">Email Id&nbsp(ई - मेल आयडी)</label>
-        <input type="email" class="form-control"  style="background-image: none;" name="appEmail" value="${fireApplicationId.appEmail}" required />
+        <input type="email" class="form-control"  style="background-image: none;" name="appEmail" pattern="^[A-Za-z0-9]+([._%+\-][A-Za-z0-9]+)*@[A-Za-z0-9]+([.\-][A-Za-z0-9]+)*\.[A-Za-z]{2,}$" value="${fireApplicationId.appEmail}" required />
     </div>
 </div>
 

@@ -1659,7 +1659,7 @@ document.getElementById("dob").setAttribute("max", currentDate);
 
 <%-- L2: the officer can close the application (Close-Application) - certificate generate / upload always available then --%>
 <c:set var="marriageL2CanClose" value="${false}"/>
-<c:if test="${not empty IS_MY_TASK and IS_MY_TASK == true}"><c:forEach var="mcTransition" items="${WORKFLOW_TRANSISTIONS}"><c:if test="${mcTransition eq 'Close-Application'}"><c:set var="marriageL2CanClose" value="${true}"/></c:if></c:forEach></c:if>
+<%-- PAYMENT PENDING FIX (added): no certificate generate / DSC / upload while status 3 = Citizen Payment Pending --%><c:if test="${not empty IS_MY_TASK and IS_MY_TASK == true and requestScope.rtiApplication.workFlowStatus != 3}"><c:forEach var="mcTransition" items="${WORKFLOW_TRANSISTIONS}"><c:if test="${mcTransition eq 'Close-Application'}"><c:set var="marriageL2CanClose" value="${true}"/></c:if></c:forEach></c:if>
 <c:if test="${requestScope.rtiApplication.workFlowStatus==2 or marriageL2CanClose or (requestScope.rtiApplication.workFlowStatus==1 and regenerationPending)}">
 				<tr>
 					<td colspan="6" align="center"><a

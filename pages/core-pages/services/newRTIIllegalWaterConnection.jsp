@@ -610,7 +610,7 @@ for (var i = 0; i < options.length; i++) {
 							class="text-danger" style="color: red;">*</span>
 						</label> <input type="email" class="form-control waterRequired"
 							style="background-image: none;" id="email_id" placeholder=""
-							name="emailId" pattern="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}" value="${illegalWaterConnection.emailId}" required readonly>
+							name="emailId" pattern="^[A-Za-z0-9]+([._%+\-][A-Za-z0-9]+)*@[A-Za-z0-9]+([.\-][A-Za-z0-9]+)*\.[A-Za-z]{2,}$" value="${illegalWaterConnection.emailId}" required readonly>
 						<div class="invalid-feedback">Please Enter Valid Email Id.</div>
 					</div>
 				</div>
@@ -861,7 +861,7 @@ for (var i = 0; i < options.length; i++) {
 							- मेल आयडी)<span class="text-danger">*</span>
 						</label> <input type="email" class="form-control waterRequired"
 							style="background-image: none;" id="email" placeholder=""
-							name="emailId" pattern="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}" value="${illegalWaterConnection.emailId}" required>
+							name="emailId" pattern="^[A-Za-z0-9]+([._%+\-][A-Za-z0-9]+)*@[A-Za-z0-9]+([.\-][A-Za-z0-9]+)*\.[A-Za-z]{2,}$" value="${illegalWaterConnection.emailId}" required>
 						<div class="invalid-feedback">Please Enter Valid Email Id.</div>
 					</div>
 				</div>
