@@ -1,0 +1,56 @@
+<%--
+  SLA EXPIRED NOTICE (new file): flash message on the department page of a submitted application whose SLA period
+  is over, so the officer knows why there is no "Send back to citizen" button.
+  Included at the end of sendBackToCitizen.jspf, which sets sbApplicationId / sbRow / sbCanSend.
+  Shown only when the application was not sent back yet, is still in process (not completed / rejected / payment
+  pending / under appeal) and the send back is refused because the SLA is over - the same rule that hides the button
+  (RtsSendBackService.getSendBackRefusal). Nothing is shown otherwise.
+  No taglib directives: the host page declares c.
+--%>
+<%
+{
+	java.util.Date sbSlaEndDate = null;
+	boolean sbSlaExpired = false;
+	Object sbSlaAppId = pageContext.getAttribute("sbApplicationId");
+	Object sbSlaUser = session.getAttribute("SessionUser");
+	if (sbSlaAppId != null && pageContext.getAttribute("sbRow") == null
+			&& !Boolean.TRUE.equals(pageContext.getAttribute("sbCanSend"))
+			&& sbSlaUser instanceof com.mars.common.utils.SessionUser) {
+		try {
+			org.springframework.web.context.WebApplicationContext sbSlaCtx =
+					org.springframework.web.context.support.WebApplicationContextUtils
+							.getWebApplicationContext(pageContext.getServletContext());
+			long sbSlaId = ((Long) sbSlaAppId).longValue();
+			String sbSlaRefusal = ((com.mars.rti.service.RtsSendBackService) sbSlaCtx.getBean("rtsSendBackService"))
+					.getSendBackRefusal(sbSlaId, ((com.mars.common.utils.SessionUser) sbSlaUser).getUserName());
+			if (sbSlaRefusal != null && sbSlaRefusal.startsWith("The SLA period")) {
+				sbSlaExpired = true;
+				sbSlaEndDate = ((com.mars.rti.service.RtsAppealService) sbSlaCtx.getBean("rtsAppealService"))
+						.getExpectedDeliveryDate(sbSlaId);
+			}
+		} catch (Exception sbSlaError) {
+			sbSlaExpired = false; // no notice; the page is shown as before
+		}
+	}
+	pageContext.setAttribute("sbSlaExpired", Boolean.valueOf(sbSlaExpired));
+	pageContext.setAttribute("sbSlaEndDate", sbSlaEndDate == null ? null
+			: new java.text.SimpleDateFormat("dd/MM/yyyy HH:mm").format(sbSlaEndDate));
+}
+%>
+<c:if test="${sbSlaExpired}">
+	<style>
+		@keyframes sbSlaFlash { 0%, 100% { background: #fef2f2; } 50% { background: #fecaca; } }
+		.sb-sla-flash { animation: sbSlaFlash 1s ease-in-out 4; }
+	</style>
+	<div id="sbSlaExpiredNotice" class="sb-sla-flash" role="alert"
+		style="border:1px solid #fca5a5; border-left:5px solid #dc2626; background:#fef2f2; border-radius:6px; padding:10px 14px; margin:8px 0 12px; font-size:13px; color:#7f1d1d; display:flex; align-items:flex-start; justify-content:space-between; gap:12px;">
+		<div>
+			<div style="font-weight:600; font-size:14px;">&#9888; The application cannot be sent back to the citizen because the prescribed SLA period has expired.</div>
+			<c:if test="${not empty sbSlaEndDate}">
+				<div style="margin-top:2px; color:#991b1b;">SLA period ended on <b><c:out value="${sbSlaEndDate}"/></b>.</div>
+			</c:if>
+		</div>
+		<a href="#" onclick="document.getElementById('sbSlaExpiredNotice').style.display='none'; return false;"
+			title="Close" style="color:#7f1d1d; font-size:18px; line-height:1; text-decoration:none;">&times;</a>
+	</div>
+</c:if>

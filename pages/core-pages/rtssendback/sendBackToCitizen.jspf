@@ -81,3 +81,5 @@
 		</div>
 	</c:when>
 </c:choose>
+<%-- SLA EXPIRED NOTICE (added): flash message when the SLA is over (separate file) --%>
+<%@ include file="/pages/core-pages/rtssendback/sendBackSlaExpiredNotice.jspf" %>
